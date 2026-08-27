@@ -3,7 +3,8 @@
 Thumbs.db
 desktop.ini
 
-# Logs and scratch files
+# Logs, build artifacts and scratch files
+*.zip
 *.log
 scratch/
 .system_generated/
