@@ -18,7 +18,7 @@ A lightweight, privacy-focused Chrome Extension (Manifest V3) that closes all ot
 
 1. Clone or download this repository:
    ```bash
-   git clone https://github.com/<your-username>/chrome-close-tabs-by-domain.git
+   git clone https://github.com/kvv256512-ux/chrome-close-tabs-by-domain.git
    ```
 2. Open Google Chrome (or any Chromium browser like Brave, Edge, Opera, Vivaldi).
 3. Navigate to `chrome://extensions/`.
