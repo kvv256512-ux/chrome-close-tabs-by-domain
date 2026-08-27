@@ -1,0 +1,40 @@
+name: Release Extension
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build-release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Create extension zip package
+        run: |
+          zip -r "chrome-close-tabs-by-domain-${{ github.ref_name }}.zip" manifest.json background.js icon16.png icon32.png icon48.png icon128.png 16.png README.md LICENSE
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: "chrome-close-tabs-by-domain-${{ github.ref_name }}.zip"
+          name: "Release ${{ github.ref_name }}"
+          generate_release_notes: true
+          body: |
+            ### 🚀 Close Other Tabs by Active Domain ${{ github.ref_name }}
+            
+            #### ✨ Highlights
+            - Initial release of the Chrome Extension (Manifest V3).
+            - 1-click tab cleanup by active tab domain.
+            - Protection for pinned tabs.
+            - High-DPI transparent modern icons.
+            
+            #### 📦 Installation
+            1. Download `chrome-close-tabs-by-domain-${{ github.ref_name }}.zip` below and unzip it.
+            2. Open Chrome and go to `chrome://extensions/`.
+            3. Enable **Developer mode**.
+            4. Click **Load unpacked** and select the unzipped folder.
