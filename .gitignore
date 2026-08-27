@@ -1,0 +1,14 @@
+# Operating System Files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs and scratch files
+*.log
+scratch/
+.system_generated/
+
+# Editor directories
+.vscode/
+.idea/
+*.swp
